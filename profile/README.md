@@ -15,9 +15,10 @@
 
 <p align="center">
   <a href="https://notareum.com">Website</a> &middot;
+  <a href="https://app.notareum.com">App</a> &middot;
+  <a href="https://docs.notareum.com">Docs</a> &middot;
   <a href="https://github.com/notareum/whitepaper">Whitepaper</a> &middot;
-  <a href="https://github.com/notareum/protocol">Protocol Spec</a> &middot;
-  <a href="https://docs.notareum.com">Docs</a>
+  <a href="https://github.com/notareum/protocol">Protocol Spec</a>
 </p>
 
 ---
@@ -52,7 +53,9 @@ Your wallet parses the `.nota` file, verifies the signature and on-chain attesta
 | [`sdk`](https://github.com/notareum/sdk) | SDK umbrella linking all language implementations |
 | [`notareum-ts-sdk`](https://github.com/notareum/notareum-ts-sdk) | TypeScript SDK (`@notareum/sdk`) |
 | [`notareum-py-sdk`](https://github.com/notareum/notareum-py-sdk) | Python SDK (`notareum`) |
-| [`notareum-rs-sdk`](https://github.com/notareum/notareum-rs-sdk) | Rust SDK (coming soon) |
+| [`notareum-rs-sdk`](https://github.com/notareum/notareum-rs-sdk) | Rust SDK (`notareum-sdk`, alpha) |
+| [`dapp`](https://github.com/notareum/dapp) | Reference dApp ([app.notareum.com](https://app.notareum.com)) |
+| [`docs`](https://github.com/notareum/docs) | Protocol documentation ([docs.notareum.com](https://docs.notareum.com)) |
 | [`whitepaper`](https://github.com/notareum/whitepaper) | Protocol whitepaper (LaTeX) |
 | [`website`](https://github.com/notareum/website) | notareum.com |
 
@@ -115,7 +118,7 @@ Each SDK provides four core modules per the protocol specification:
 |:----|:----:|:-------:|:-----:|
 | TypeScript | ✅ | ✅ | 159 |
 | Python | ✅ | ✅ | 189 |
-| Rust | planned | planned | -- |
+| Rust | ✅ | alpha | 127 |
 | Go | planned | planned | -- |
 | Swift | planned | planned | -- |
 | Kotlin | planned | planned | -- |
