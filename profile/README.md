@@ -53,7 +53,7 @@ Your wallet parses the `.nota` file, verifies the signature and on-chain attesta
 | [`sdk`](https://github.com/notareum/sdk) | SDK umbrella linking all language implementations |
 | [`notareum-ts-sdk`](https://github.com/notareum/notareum-ts-sdk) | TypeScript SDK (`@notareum/sdk`) |
 | [`notareum-py-sdk`](https://github.com/notareum/notareum-py-sdk) | Python SDK (`notareum`) |
-| [`notareum-rs-sdk`](https://github.com/notareum/notareum-rs-sdk) | Rust SDK (`notareum-sdk`, alpha) |
+| [`notareum-rs-sdk`](https://github.com/notareum/notareum-rs-sdk) | Rust SDK (`notareum`, alpha) |
 | [`dapp`](https://github.com/notareum/dapp) | Reference dApp ([app.notareum.com](https://app.notareum.com)) |
 | [`docs`](https://github.com/notareum/docs) | Protocol documentation ([docs.notareum.com](https://docs.notareum.com)) |
 | [`whitepaper`](https://github.com/notareum/whitepaper) | Protocol whitepaper (LaTeX) |
