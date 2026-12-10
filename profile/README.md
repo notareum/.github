@@ -9,136 +9,128 @@
 <h3 align="center">The Trust Layer for Web3</h3>
 
 <p align="center">
-  Open protocol for verified blockchain resource sharing.<br />
+  An open protocol for sharing blockchain resources as verified files.<br />
   One file format. Every chain. Cryptographically verifiable.
 </p>
 
 <p align="center">
-  <a href="https://notareum.com">Website</a> &middot;
-  <a href="https://app.notareum.com">App</a> &middot;
-  <a href="https://docs.notareum.com">Docs</a> &middot;
-  <a href="https://github.com/notareum/whitepaper">Whitepaper</a> &middot;
-  <a href="https://github.com/notareum/protocol">Protocol Spec</a>
+  <a href="https://notareum.com">Website</a> ·
+  <a href="https://app.notareum.com">App</a> ·
+  <a href="https://docs.notareum.com">Docs</a> ·
+  <a href="https://notareum.com/whitepaper">Whitepaper</a> ·
+  <a href="https://github.com/notareum/protocol">Protocol spec</a>
 </p>
 
 ---
 
 ## What is Notareum?
 
-Notareum is a **Universal Transfer Interface (UTI)** protocol that replaces error-prone copy-paste address sharing with verifiable `.nota` files: portable, cryptographically signed containers for any blockchain resource.
+Sending crypto still means copying a long string from one app and pasting it into another, and trusting that nothing changed it on the way. A wrong character or a swapped address is irreversible.
 
-A `.nota` file can represent a wallet address, smart contract, transaction hash, NFT, or IPFS content identifier. It carries chain context, verification status, and a cryptographic signature that proves the resource is exactly what it claims to be.
+Notareum replaces the copied string with a file. A **`.nota` file** is a small, portable container for a blockchain resource: a wallet address, a smart contract, a transaction, an NFT, or an IPFS CID. It carries the chain it belongs to, who issued it, and the issuer's signature, and it is recorded on-chain from the moment it is created. A wallet or exchange that receives one can check it before the user sends anything.
 
-The protocol is secured by a decentralized network of staked validators who attest to resource authenticity, governed by the **$NOTA** token.
+Notareum calls this a **Universal Transfer Interface**: one verifiable way to hand over any on-chain resource, on any chain.
 
 ## How it works
 
-```
-alice.nota
-├── type: "address"
-├── chain: { name: "ethereum", chainId: 1 }
-├── resource: { identifier: "0xd8dA...6045", name: "Alice" }
-├── verification: { status: "verified", level: "enhanced" }
-└── signature: { algorithm: "ECDSA", ... }
+```mermaid
+flowchart LR
+    A[Compose] --> B[Sign<br/>EIP-712]
+    B --> C{Conformance<br/>Gate}
+    C -- refused --> X[No file]
+    C -- minted --> D[Registered]
+    D -. optional .-> E[Validators attest]
+    E --> F[Socially verified]
 ```
 
-Your wallet parses the `.nota` file, verifies the signature and on-chain attestations, and displays: **"Verified: Alice (ETH)"** before you send a single wei.
+1. **Mint.** An issuer composes the content and signs it. The mint transaction passes it through the on-chain Conformance Gate, which admits only content that is well formed, authentically signed, and free of deceptive constructions. What passes becomes a `.nota` file with a registry record. What fails never becomes a file.
+2. **Share.** The file travels like any other: by message, email, or download.
+3. **Check.** The recipient's wallet reads the file strictly, recomputes its identifiers, checks the signature, and asks the registry what it knows. It shows the user exactly what has been established and nothing more.
+4. **Verify, if it matters.** An issuer can ask staked validators to attest to a file. If a quorum approves, the file is **socially verified** and becomes the canonical file for its resource. Validators who attest dishonestly can be disputed and slashed.
+
+Registered is not verified. Every `.nota` file is registered; only a file that validators approved is verified, and readers are required to show the difference.
 
 ## Repositories
 
+**Protocol**
+
 | Repository | Description |
-|:--|:--|
-| [`protocol`](https://github.com/notareum/protocol) | Versioned protocol specification (the constitution) |
-| [`contracts`](https://github.com/notareum/contracts) | Solidity smart contracts (Registry, Verification Engine, Staking, Governance) |
-| [`sdk`](https://github.com/notareum/sdk) | SDK umbrella linking all language implementations |
-| [`notareum-ts-sdk`](https://github.com/notareum/notareum-ts-sdk) | TypeScript SDK (`@notareum/sdk`) |
-| [`notareum-py-sdk`](https://github.com/notareum/notareum-py-sdk) | Python SDK (`notareum`) |
-| [`notareum-rs-sdk`](https://github.com/notareum/notareum-rs-sdk) | Rust SDK (`notareum`, alpha) |
-| [`dapp`](https://github.com/notareum/dapp) | Reference dApp ([app.notareum.com](https://app.notareum.com)) |
-| [`docs`](https://github.com/notareum/docs) | Protocol documentation ([docs.notareum.com](https://docs.notareum.com)) |
-| [`whitepaper`](https://github.com/notareum/whitepaper) | Protocol whitepaper (LaTeX) |
-| [`website`](https://github.com/notareum/website) | notareum.com |
+| :-- | :-- |
+| [`protocol`](https://github.com/notareum/protocol) | The versioned specification. Start here for the exact rules. |
+| [`contracts`](https://github.com/notareum/contracts) | Solidity contracts: registry, Conformance Gate, verification engine, staking, slashing, fees, NOTA, veNOTA. |
+| [`core`](https://github.com/notareum/core) | Reference implementation of the `.nota` format in TypeScript. |
 
-## Quick Start
+**SDKs**
 
-**TypeScript** (protocol v1.1)
-```typescript
+| Repository | Package | Protocol |
+| :-- | :-- | :-- |
+| [`notareum-ts-sdk`](https://github.com/notareum/notareum-ts-sdk) | [`@notareum/sdk`](https://www.npmjs.com/package/@notareum/sdk) on npm | v1.1 |
+| [`notareum-py-sdk`](https://github.com/notareum/notareum-py-sdk) | `notareum`, installed from source | v1.0 |
+| [`notareum-rs-sdk`](https://github.com/notareum/notareum-rs-sdk) | `notareum`, installed from source | v1.0 |
+| [`sdk`](https://github.com/notareum/sdk) | Umbrella repository linking the three as submodules | |
+
+**Applications and docs**
+
+| Repository | Description |
+| :-- | :-- |
+| [`dapp`](https://github.com/notareum/dapp) | The reference dApp at [app.notareum.com](https://app.notareum.com): `.nota` files, verification, staking, and governance. |
+| [`usecases-and-examples`](https://github.com/notareum/usecases-and-examples) | Ten worked use cases, from address sharing to institutional treasuries. Written for the 1.x SDK. |
+| [`docs`](https://github.com/notareum/docs) | Source of [docs.notareum.com](https://docs.notareum.com). |
+| [`website`](https://github.com/notareum/website) | Source of [notareum.com](https://notareum.com). |
+
+## Quick start
+
+```bash
+npm install @notareum/sdk ethers
+```
+
+```ts
 import { Notareum, VerificationLevel } from "@notareum/sdk";
 
 const ntm = Notareum({ provider, signer, contracts });
 
-// Create a .nota file by minting it through the registry
+// Create a .nota file by minting it.
 const minted = await ntm.nota.create({
   type: "address",
   chainName: "ethereum",
   chainId: 1,
-  identifier: "0x...",
+  identifier: await signer.getAddress(),
+  name: "Treasury",
 });
 
-// Ask staked validators to verify it
+// Read a file someone sent you, and learn what may be said about it.
+const { file, standing } = await ntm.nota.verify(bytes);
+console.log(standing.label); // "Registered. Not socially verified."
+
+// Ask validators to attest to it.
 await ntm.verification.requestVerification(minted.notaId, VerificationLevel.BASIC);
 ```
 
-**Python** (protocol v1.0)
-```python
-from notareum import Notareum
+The [TypeScript SDK README](https://github.com/notareum/notareum-ts-sdk#readme) walks through the whole flow.
 
-ntm = Notareum(provider=w3, contracts={...})
+## Where things stand
 
-nota = ntm.nota.create(type="address", chain_id=1, chain_name="ethereum", identifier="0x...")
-signed = nota.sign(private_key)
-```
+| | |
+| :-- | :-- |
+| **Specification** | v1.0 is stable. v1.1, which introduces the binary container and minting, is a draft. |
+| **Contracts** | Implement the v1.1 draft. No deployment addresses are published yet. |
+| **TypeScript SDK** | 2.x implements v1.1 and is on npm. 1.x implements v1.0. |
+| **Python and Rust SDKs** | Implement v1.0. Not yet ported to v1.1. |
 
-## Architecture
+## The NOTA token
 
-```
-┌─────────────────────────────────────────────────┐
-│                   SDK Layer                      │
-│  TypeScript  ·  Python  ·  Rust  ·  Go  · ...   │
-├─────────────────────────────────────────────────┤
-│                Smart Contracts                   │
-│  Registry · Verification Engine · Staking        │
-│  NOTA Token · veNOTA · Fee Manager               │
-├─────────────────────────────────────────────────┤
-│              Validator Network                   │
-│  Staked validators attest to resource identity   │
-├─────────────────────────────────────────────────┤
-│              .nota File Format                   │
-│  Portable · Signed · Chain-aware · Verifiable    │
-└─────────────────────────────────────────────────┘
-```
-
-## SDK Coverage
-
-Each SDK provides four core modules per the protocol specification:
-
-1. **Parser**: read, write, and validate `.nota` files
-2. **Signer**: generate and verify cryptographic signatures (EIP-712 in protocol v1.1, EIP-191 in v1.0)
-3. **Verifier**: interact with on-chain verification contracts
-4. **UI Components**: plug-in components for wallet and application interfaces
-
-| SDK | Core | Clients | Tests |
-|:----|:----:|:-------:|:-----:|
-| TypeScript | ✅ | ✅ | 664 |
-| Python | ✅ | ✅ | 189 |
-| Rust | ✅ | alpha | 127 |
-| Go | planned | planned | -- |
-| Swift | planned | planned | -- |
-| Kotlin | planned | planned | -- |
-
-The TypeScript SDK implements protocol v1.1. The Python and Rust SDKs implement v1.0, and files do not cross between the two versions.
+`$NOTA` is the protocol's utility and governance token. Validators stake it to earn the right to attest, issuers pay verification and alias fees in it, and holders lock it as **veNOTA** to vote on protocol parameters. The [token page](https://notareum.com/token) and the [whitepaper](https://notareum.com/whitepaper) cover the economics.
 
 ## Contributing
 
-Notareum is MIT-licensed and open to contributions. Every repository accepts pull requests.
+Contributions are welcome in every public repository.
 
-Before contributing:
-- Read the [protocol specification](https://github.com/notareum/protocol) to understand the system
-- Check the repository-specific README for setup instructions
-- All implementations must pass cross-language test vectors for parity
+- Read the [protocol specification](https://github.com/notareum/protocol) to understand the system. A change to the rules starts there.
+- Each repository's README has its own setup and conventions.
+- Commits follow [Conventional Commits](https://www.conventionalcommits.org/).
+
+Found a vulnerability? Please email **security@notareum.com** instead of opening an issue.
 
 ## License
 
-All Notareum repositories are released under the [MIT License](https://opensource.org/licenses/MIT).
-
-Notareum is a public good protocol. Open source, open freedom, open everything.
+The protocol, contracts, and SDKs are released under the [MIT License](https://opensource.org/licenses/MIT). See the `LICENSE` file in each repository.
