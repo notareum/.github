@@ -113,18 +113,20 @@ signed = nota.sign(private_key)
 Each SDK provides four core modules per the protocol specification:
 
 1. **Parser**: read, write, and validate `.nota` files
-2. **Signer**: generate and verify cryptographic signatures (EIP-191)
+2. **Signer**: generate and verify cryptographic signatures (EIP-712 in protocol v1.1, EIP-191 in v1.0)
 3. **Verifier**: interact with on-chain verification contracts
 4. **UI Components**: plug-in components for wallet and application interfaces
 
 | SDK | Core | Clients | Tests |
 |:----|:----:|:-------:|:-----:|
-| TypeScript | ✅ | ✅ | 159 |
+| TypeScript | ✅ | ✅ | 664 |
 | Python | ✅ | ✅ | 189 |
 | Rust | ✅ | alpha | 127 |
 | Go | planned | planned | -- |
 | Swift | planned | planned | -- |
 | Kotlin | planned | planned | -- |
+
+The TypeScript SDK implements protocol v1.1. The Python and Rust SDKs implement v1.0, and files do not cross between the two versions.
 
 ## Contributing
 
