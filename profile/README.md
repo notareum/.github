@@ -61,22 +61,25 @@ Your wallet parses the `.nota` file, verifies the signature and on-chain attesta
 
 ## Quick Start
 
-**TypeScript**
+**TypeScript** (protocol v1.1)
 ```typescript
-import { Notareum } from "@notareum/sdk";
+import { Notareum, VerificationLevel } from "@notareum/sdk";
 
 const ntm = Notareum({ provider, signer, contracts });
 
-// Create a verified .nota file
-const nota = await ntm.nota
-  .create({ type: "address", chainId: 1, chainName: "ethereum", identifier: "0x..." })
-  .sign(signer);
+// Create a .nota file by minting it through the registry
+const minted = await ntm.nota.create({
+  type: "address",
+  chainName: "ethereum",
+  chainId: 1,
+  identifier: "0x...",
+});
 
-// Register on-chain
-await ntm.registry.registerResource(0, 1n, "0x...", proofHash);
+// Ask staked validators to verify it
+await ntm.verification.requestVerification(minted.notaId, VerificationLevel.BASIC);
 ```
 
-**Python**
+**Python** (protocol v1.0)
 ```python
 from notareum import Notareum
 
