@@ -112,8 +112,8 @@ The [TypeScript SDK README](https://github.com/notareum/notareum-ts-sdk#readme) 
 
 | | |
 | :-- | :-- |
-| **Specification** | v1.0 is stable. v1.1, which introduces the binary container and minting, is a draft. |
-| **Contracts** | Implement the v1.1 draft. No deployment addresses are published yet. |
+| **Specification** | v1.1, which introduces the binary container and minting, is the active version. It supersedes v1.0. |
+| **Contracts** | Implement v1.1. Deployed on [four testnets](https://docs.notareum.com/reference/contract-addresses), not on mainnet. |
 | **TypeScript SDK** | 2.x implements v1.1 and is on npm. 1.x implements v1.0. |
 | **Python and Rust SDKs** | Implement v1.0. Not yet ported to v1.1. |
 
