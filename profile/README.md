@@ -74,7 +74,7 @@ Registered is not verified. Every `.nota` file is registered; only a file that v
 | Repository | Description |
 | :-- | :-- |
 | [`dapp`](https://github.com/notareum/dapp) | The reference dApp at [app.notareum.com](https://app.notareum.com): `.nota` files, verification, staking, and governance. |
-| [`usecases-and-examples`](https://github.com/notareum/usecases-and-examples) | Ten worked use cases, from address sharing to institutional treasuries. Written for the 1.x SDK. |
+| [`usecases-and-examples`](https://github.com/notareum/usecases-and-examples) | Ten worked use cases, from address sharing to institutional treasuries, on SDK 2.x. |
 | [`docs`](https://github.com/notareum/docs) | Source of [docs.notareum.com](https://docs.notareum.com). |
 | [`website`](https://github.com/notareum/website) | Source of [notareum.com](https://notareum.com). |
 
